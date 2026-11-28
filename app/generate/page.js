@@ -31,11 +31,15 @@ function GenerateForm() {
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
-    if (initialHandle) setHandle(initialHandle)
+    if (initialHandle) {
+      const timer = setTimeout(() => setHandle(initialHandle), 0)
+      return () => clearTimeout(timer)
+    }
   }, [initialHandle])
 
   useEffect(() => {
-    setThemeId(getTheme(initialTheme).id)
+    const timer = setTimeout(() => setThemeId(getTheme(initialTheme).id), 0)
+    return () => clearTimeout(timer)
   }, [initialTheme])
 
   const activeTheme = getTheme(themeId)

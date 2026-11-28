@@ -24,7 +24,9 @@ const Navbar = () => {
   const [lookupLoading, setLookupLoading] = useState(false)
 
   useEffect(() => {
-    setMobileOpen(false)
+    // Close mobile menu on route changes — deferred to avoid synchronous setState in effect
+    const timer = setTimeout(() => setMobileOpen(false), 0)
+    return () => clearTimeout(timer)
   }, [pathname])
 
   useEffect(() => {
